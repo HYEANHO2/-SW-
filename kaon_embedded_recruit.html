@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가온그룹 | Embedded Linux 개발자 채용</title>
+<meta property="og:title" content="가온그룹 | Embedded Linux 개발자 채용">
+<meta property="og:description" content="90개국에 나가는 제품을 직접 개발합니다. 가온그룹 Embedded Linux / C/C++ 개발자 모집.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent-dim: rgba(88,166,255,0.08);
+    --accent-border: rgba(88,166,255,0.2);
+    --green: #3fb950;
+    --white: #e6edf3;
+    --muted: #8b949e;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--white); line-height: 1.7; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* TOP BAR - 심플하게 */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar-left { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .topbar-right {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--green); display: flex; align-items: center; gap: 6px;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.3;transform:scale(0.7);} }
+
+  /* HERO */
+  .hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 24px 52px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(88,166,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(88,166,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    animation: grid-move 25s linear infinite;
+  }
+  @keyframes grid-move { from{background-position:0 0;} to{background-position:40px 40px;} }
+  .hero-glow {
+    position: absolute; top: -60px; right: -60px;
+    width: 400px; height: 350px;
+    background: radial-gradient(ellipse, rgba(88,166,255,0.07) 0%, transparent 65%);
+    pointer-events: none; animation: glow 5s ease-in-out infinite;
+  }
+  @keyframes glow { 0%,100%{opacity:0.5;} 50%{opacity:1;} }
+
+  .hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .hero-prompt {
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 0.5s ease 0.1s forwards;
+  }
+  .ps { color: var(--accent); font-weight: 700; }
+  .pc { color: var(--muted); }
+  .pa { color: var(--white); }
+  .cursor {
+    display: inline-block; width: 8px; height: 15px;
+    background: var(--accent); border-radius: 1px;
+    animation: blink 1.1s step-end infinite;
+    vertical-align: middle; margin-left: 2px;
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+    opacity: 0; animation: fadeUp 0.5s ease 0.2s forwards;
+  }
+  .hero-eyebrow span { color: var(--accent); }
+
+  .hero h1 {
+    font-size: clamp(30px, 5.5vw, 48px); font-weight: 900;
+    color: var(--white); line-height: 1.15; letter-spacing: -1.5px;
+    margin-bottom: 14px;
+    opacity: 0; animation: fadeUp 0.5s ease 0.3s forwards;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+
+  .hero-stack {
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.5s ease 0.4s forwards;
+  }
+  .stag {
+    display: inline-block;
+    background: var(--accent-dim); border: 1px solid var(--accent-border);
+    color: var(--accent); padding: 2px 8px; border-radius: 4px;
+    margin: 0 3px; font-size: 12px;
+    transition: background 0.2s, transform 0.2s; cursor: default;
+  }
+  .stag:hover { background: rgba(88,166,255,0.15); transform: translateY(-2px); }
+
+  .hero-chips {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px;
+    opacity: 0; animation: fadeUp 0.5s ease 0.5s forwards;
+  }
+  .chip {
+    font-family: var(--mono); font-size: 11px; padding: 5px 12px;
+    border-radius: 4px; border: 1px solid var(--border);
+    color: var(--muted); background: var(--surface2);
+    transition: border-color 0.2s, transform 0.2s; cursor: default;
+  }
+  .chip:hover { transform: translateY(-2px); border-color: var(--accent-border); color: var(--accent); }
+  .chip.primary { border-color: var(--accent-border); color: var(--accent); background: var(--accent-dim); }
+  .chip.primary:hover { border-color: var(--accent); }
+
+  .why-grid {
+    display: flex; flex-direction: column; gap: 8px;
+    opacity: 0; animation: fadeUp 0.5s ease 0.6s forwards;
+  }
+  .why-item {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 16px 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+    font-size: 13px; color: var(--muted); line-height: 1.7;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .why-item:hover { border-color: var(--accent-border); transform: translateX(5px); }
+  .why-mark { color: var(--accent); font-size: 18px; flex-shrink: 0; margin-top: 1px; font-weight: 700; }
+  .why-item strong { color: var(--white); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+
+  /* CONTAINER */
+  .container { max-width: 720px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* SECTION */
+  .section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 28px; margin-top: 12px;
+    transition: border-color 0.25s, box-shadow 0.25s, opacity 0.6s ease, transform 0.6s ease;
+  }
+  .section:hover { border-color: #3d444d; box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+  .section.reveal { opacity: 0; transform: translateY(20px); }
+  .section.reveal.visible { opacity: 1; transform: translateY(0); }
+  .apply-section.reveal { opacity: 0; transform: translateY(20px); transition: border-color 0.3s, box-shadow 0.3s, opacity 0.6s ease, transform 0.6s ease; }
+  .apply-section.reveal.visible { opacity: 1; transform: translateY(0); }
+  .notice-section.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .notice-section.reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .sec-num {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    color: var(--accent); background: var(--accent-dim);
+    border: 1px solid var(--accent-border); padding: 3px 8px; border-radius: 4px;
+  }
+  .sec-title { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* STATS */
+  .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 20px 16px; text-align: center;
+    transition: border-color 0.25s, transform 0.25s; cursor: default;
+  }
+  .stat:hover { border-color: var(--accent-border); transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  .stat-num { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 6px; }
+  .stat-num .a { color: var(--accent); }
+  .stat-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+
+  .about-text { font-size: 14px; color: var(--muted); line-height: 2; margin-bottom: 20px; }
+  .about-text strong { color: var(--white); }
+  .kaon-link { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-border); transition: border-color 0.2s; }
+  .kaon-link:hover { border-color: var(--accent); }
+
+  /* INFO TABLE */
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .info-table tr:hover { background: rgba(255,255,255,0.02); }
+  .info-table tr:last-child { border-bottom: none; }
+  .info-table td { padding: 13px 8px; font-size: 13px; vertical-align: top; }
+  .info-table td:first-child { width: 90px; font-family: var(--mono); font-size: 11px; color: var(--accent); padding-right: 16px; }
+  .info-table td:last-child { color: var(--white); }
+
+  /* WHAT YOU'LL DO */
+  .do-grid { display: flex; flex-direction: column; gap: 8px; }
+  .do-item {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 14px 18px;
+    display: flex; gap: 14px; align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s; cursor: default;
+  }
+  .do-item:hover { border-color: var(--accent-border); transform: translateX(4px); }
+  .do-tag {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    color: var(--accent); background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  }
+  .do-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .do-text strong { color: var(--white); }
+
+  /* REQUIREMENTS */
+  .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .req-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .req-box:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+  .req-header { padding: 10px 16px; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid var(--border); color: var(--accent); background: var(--accent-dim); }
+  .req-box ul { list-style: none; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .req-box ul li { font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; }
+  .req-box ul li::before { font-family: var(--mono); content: '//'; font-size: 11px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+  /* NEXT STEP */
+  .next-wrap { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; font-size: 13px; color: var(--muted); }
+  .next-wrap strong { color: var(--white); }
+  .next-item { display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; }
+  .next-num { font-family: var(--mono); font-size: 10px; font-weight: 700; background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+  /* APPLY */
+  .apply-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 36px 28px; margin-top: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap; position: relative; overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .apply-section:hover { border-color: var(--accent-border); box-shadow: 0 0 30px rgba(88,166,255,0.08); }
+  .apply-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at bottom left, rgba(88,166,255,0.04) 0%, transparent 60%); pointer-events: none; }
+  .apply-left h3 { font-size: 20px; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+  .apply-left p { font-size: 13px; color: var(--muted); line-height: 1.9; }
+  .apply-right { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; position: relative; z-index: 1; }
+  .apply-btn { display: inline-block; background: var(--accent); color: #0d1117; font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 12px 24px; border-radius: 6px; text-decoration: none; letter-spacing: 0.5px; white-space: nowrap; transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .apply-btn:hover { opacity: 0.85; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(88,166,255,0.3); }
+  .apply-secondary { display: inline-block; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 10px 18px; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); white-space: nowrap; transition: border-color 0.2s, color 0.2s; }
+  .apply-secondary:hover { border-color: var(--accent-border); color: var(--accent); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .contact-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px 18px; transition: border-color 0.2s, transform 0.2s; }
+  .contact-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+  .clabel { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 5px; }
+  .cvalue { font-size: 13px; font-weight: 600; color: var(--white); }
+  .csub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* NOTICE */
+  .notice-section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; margin-top: 12px; }
+  .notice-title { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .notice-section p { font-size: 12px; color: var(--muted); line-height: 1.9; margin-bottom: 5px; }
+  .notice-section p:last-child { margin-bottom: 0; }
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  footer { text-align: center; padding: 24px 20px; font-family: var(--mono); font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); background: var(--surface); }
+
+  @media(max-width:520px) {
+    .req-grid{grid-template-columns:1fr;} .contact-grid{grid-template-columns:1fr;}
+    .stats-bar{grid-template-columns:1fr;} .section{padding:20px 16px;}
+    .apply-section{flex-direction:column;} .apply-right{align-items:flex-start;}
+    .hero{padding:44px 20px 40px;}
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+
+</style>
+
+<script>
+  // 1. 스크롤 reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.section, .apply-section, .notice-section').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+
+    // 2. 숫자 카운트업
+    const counters = document.querySelectorAll('.count-num');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'));
+          const suffix = el.getAttribute('data-suffix');
+          let current = 0;
+          const step = Math.ceil(target / 50);
+          const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            el.textContent = current + suffix;
+            if (current >= target) clearInterval(timer);
+          }, 30);
+          countObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => countObserver.observe(el));
+
+  });
+</script>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">kaon_group_hiring.sh</div>
+  <div class="topbar-right"><div class="live-dot"></div> LIVE</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-prompt">
+      <span class="ps">$</span>
+      <span class="pc">open</span>
+      <span class="pa">EXCLUSIVE_OFFER via 잡앤커리어</span>
+      <span class="cursor"></span>
+    </div>
+    <div class="hero-eyebrow">// <span>KAON GROUP</span> is hiring</div>
+    <h1>임베디드 리눅스로<br>네트워크의 미래를<br><em>설계할 분</em></h1>
+    <div class="hero-stack">
+      <span class="stag">Embedded Linux</span>
+      <span style="color:var(--border);margin:0 4px;">·</span>
+      <span class="stag">C/C++</span>
+      <span style="color:var(--border);margin:0 4px;">·</span>
+      <span class="stag">Network Gateway</span>
+    </div>
+    <div class="hero-chips">
+      <span class="chip primary">정규직</span>
+      <span class="chip">야탑역</span>
+      <span class="chip">연봉 협의</span>
+      <span class="chip">90+ 국가 출시</span>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-mark">✱</div><div><strong>90개국에 나가는 제품을 직접 개발합니다.</strong> 단순 유지보수가 아니라, 글로벌 네트워크 장비의 코어를 설계하는 역할입니다.</div></div>
+      <div class="why-item"><div class="why-mark">✱</div><div><strong>R&D 중심 조직 (엔지니어 비중 53%).</strong> 개발자가 의사결정의 중심에 있는 기술 중심 문화입니다.</div></div>
+      <div class="why-item"><div class="why-mark">✱</div><div><strong>정규직, 연봉 협의.</strong> 경력과 역량에 맞는 보상을 협의할 수 있는 열린 구조입니다.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-header"><span class="sec-num">01</span><span class="sec-title">About Kaon Group</span></div>
+    <p class="about-text"><a class="kaon-link" href="https://www.kaongroup.com/ko/" target="_blank">가온그룹</a>은 AI 솔루션, OTT 미디어, 네트워크 디바이스를 기반으로 글로벌 시장에 제품을 공급하는 <strong>기술 중심 기업</strong>입니다. 2001년 설립, 230+ 글로벌 고객, 90+ 공급 국가.</p>
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-num"><span class="count-num" data-target="90" data-suffix="+">90+</span></div><div class="stat-label">COUNTRIES</div></div>
+      <div class="stat"><div class="stat-num"><span class="count-num" data-target="230" data-suffix="+">230+</span></div><div class="stat-label">CLIENTS</div></div>
+      <div class="stat"><div class="stat-num"><span class="count-num" data-target="53" data-suffix="%">53%</span></div><div class="stat-label">R&D RATIO</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="sec-num">02</span><span class="sec-title">Position Details</span></div>
+    <table class="info-table">
+      <tr><td>role</td><td><strong>Embedded Linux 개발자</strong></td></tr>
+      <tr><td>type</td><td>정규직</td></tr>
+      <tr><td>location</td><td>성남대로 884-3 가온그룹 빌딩 <span style="color:var(--muted);font-size:12px;">(야탑역)</span></td></tr>
+      <tr><td>hours</td><td>주 5일 (월~금) 09:00 ~ 18:00</td></tr>
+      <tr><td>salary</td><td>경력 기반 협의 <span style="color:var(--muted);font-size:12px;">※ 희망연봉·희망조건 알려주시면 조율</span></td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="sec-num">03</span><span class="sec-title">What You'll Do</span></div>
+    <div class="do-grid">
+      <div class="do-item"><div class="do-tag">Gateway</div><div class="do-text">Embedded Linux 기반 <strong>Network Gateway 기능 개발</strong></div></div>
+      <div class="do-item"><div class="do-tag">Core Dev</div><div class="do-text">C / C++ 기반 <strong>네트워크 소프트웨어 설계 및 개발</strong></div></div>
+      <div class="do-item"><div class="do-tag">Service</div><div class="do-text"><strong>네트워크 서비스 및 관리 프로그램 개발</strong></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="sec-num">04</span><span class="sec-title">Requirements</span></div>
+    <div class="req-grid">
+      <div class="req-box">
+        <div class="req-header">Must Have</div>
+        <ul><li>Embedded Linux 환경 및 C / C++ 기반 개발 경험</li><li>국내 장기출장 가능자</li></ul>
+      </div>
+      <div class="req-box">
+        <div class="req-header">Nice To Have</div>
+        <ul><li>영어 가능 및 해외 출장 가능</li><li>무선 네트워크 개발 경력</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="sec-num">05</span><span class="sec-title">Next Step</span></div>
+    <div class="next-wrap">
+      <p>조금이라도 관심 있으시다면, 아래 <strong>두 가지</strong>만 회신해 주세요</p>
+      <div class="next-item"><div class="next-num">1</div><div>면접 가능 일정 <span style="color:var(--muted);">(예: ○/○(수) 오전, 오후)</span></div></div>
+      <div class="next-item"><div class="next-num">2</div><div>희망연봉 및 출근 가능일</div></div>
+      <p style="margin-top:14px;color:var(--muted);font-size:12px;">개인 이력서 또는 입사지원서 양식 작성 후 송부해 주시면, 확인 후 상세 전형 절차를 안내드리겠습니다.</p>
+    </div>
+  </div>
+
+  <div class="apply-section">
+    <div class="apply-left">
+      <h3>Apply Now</h3>
+      <p>개인 이력서 또는 입사지원서 다운로드 후 작성하여<br>이메일로 제출해 주세요<br>
+      <span style="font-size:11px;color:var(--muted);">※ 희망연봉 및 면접 가능일 반드시 기재</span></p>
+    </div>
+    <div class="apply-right">
+      <a class="apply-btn" href="https://drive.google.com/uc?export=download&id=1Co8OQ0_4vqmBeIyiM0fo2v3GA6tT8YJM" target="_blank">입사지원서 다운로드</a>
+      <a class="apply-secondary" href="mailto:jobnc@jobnc.co.kr">이력서 제출 · jobnc@jobnc.co.kr</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="sec-num">06</span><span class="sec-title">Contact</span></div>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="clabel">담당자</div><div class="cvalue">잡앤커리어</div><div class="csub">HR사업본부</div></div>
+      <div class="contact-card"><div class="clabel">이메일</div><div class="cvalue">jobnc@jobnc.co.kr</div></div>
+      <div class="contact-card"><div class="clabel">문의 전화 1</div><div class="cvalue">010-5716-3459</div></div>
+      <div class="contact-card"><div class="clabel">문의 전화 2</div><div class="cvalue">010-5742-4378</div></div>
+    </div>
+  </div>
+
+  <div class="notice-section">
+    <div class="notice-title">유의사항 및 안내</div>
+    <p>• 상기 급여 및 복리후생 등의 채용 조건은 회사 사유에 의해 변경될 수 있습니다.</p>
+    <p>• 당사는 채용 합격 이전에 <strong style="color:var(--white);">계좌번호, 주민등록등본</strong> 제출을 요청하지 않습니다.</p>
+    <p>• 제출한 채용 관련 서류는 채용 여부가 확정된 이후 14일 안에 요청 시 반환 또는 폐기해드립니다.</p>
+    <p>• 기재한 개인정보는 입사 시 인사업무 외 다른 용도로 사용되지 않으며, 지원하신 이력서는 채용 추천을 위해 잡앤커리어 내부 데이터베이스에 저장됩니다.</p>
+    <p>• 채용 추천 비동의 시 인재채용팀으로 연락 부탁드립니다.</p>
+    <p>• 서류전형 합격자 발표 및 면접 전형은 입사지원 시 기입한 연락처로 개별 통보(문자 또는 유선)하며, 전형 방법 및 일정은 업체 사정에 따라 변경될 수 있습니다.</p>
+    <p>• 응시 분야에 적격자가 없는 경우 채용하지 않을 수 있습니다.</p>
+    <div class="divider"></div>
+    <div class="notice-title">개인정보 보호 및 활용 동의</div>
+    <p>본 채용건에 최종 제출하신 입사지원서 상의 개인정보는 개인정보 보호법에 의거하여 당사 상시 채용을 위한 용도로만 사용됩니다. 입사지원서 제출 시 당사의 상시 채용 전형 과정에서의 개인정보 활용에 동의한 것으로 간주됩니다.</p>
+    <p>모든 채용 절차는 취업규칙, 근로기준법 및 관련 법규에 따라 진행되고 있으며, 채용절차의 공정화에 관한 법률 제11조 및 개인정보보호법 제21조에 따라 채용 서류의 반환 및 개인정보가 불필요하게 되었을 때는 지체없이 파기합니다.</p>
+    <div class="divider"></div>
+    <div class="notice-title">채용 서류 반환 안내</div>
+    <p>본 고지는 채용절차의 공정화에 관한 법률 제11조 제5항에 따른 것으로, 최종합격이 되지 못한 구직자는 최종합격 발표일로부터 <strong style="color:var(--white);">180일 이내</strong>에 제출한 채용 서류의 반환을 청구할 수 있습니다.</p>
+    <p>단, 홈페이지 또는 전자우편으로 제출된 경우나 지원자가 자발적으로 제출한 경우는 제외됩니다. 반환 청구를 원하시는 지원자는 인사팀에 문의주시면 절차를 안내드립니다.</p>
+    <p>최종합격 발표일로부터 180일까지 채용 서류를 보관하며, 해당 기간 내 반환 청구가 없을 경우 개인정보보호법에 따라 지체없이 일체를 파기할 예정입니다.</p>
+  </div>
+
+</div>
+
+<footer>© 잡앤커리어 HR사업본부 &nbsp;|&nbsp; jobnc@jobnc.co.kr &nbsp;|&nbsp; 010-5716-3459 / 010-5742-4378</footer>
+
+</body>
+</html>
